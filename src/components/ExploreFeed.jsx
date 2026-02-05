@@ -17,7 +17,7 @@ export function ExploreFeed() {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const response = await fetch('/products.csv');
+        const response = await fetch(`${import.meta.env.BASE_URL}products.csv`);
         const csvText = await response.text();
 
         Papa.parse(csvText, {
